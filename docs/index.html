@@ -1303,8 +1303,8 @@ const PLAZOS = /cuota|pepper|klarna|sequra|aplazame/i;  // los plazos de algo ya
 const addDay = (k, n) => new Date(Date.parse(k + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const diasEntre = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
 const fechaCorta = k => new Date(k + 'T12:00:00Z').toLocaleDateString('es-ES', {day: 'numeric', month: 'short', timeZone: 'UTC'}).replace('.', '');
-// El viaje que toca: el próximo o el que estás haciendo, hasta 10 días después de volver.
-const viajeVivo = () => D.viajes.filter(v => today() <= addDay(v.hasta, 10)).sort((a, b) => a.desde.localeCompare(b.desde))[0] || null;
+// El viaje que toca: el que estás haciendo o el que empieza en menos de 30 días. Al volver desaparece.
+const viajeVivo = () => D.viajes.filter(v => today() <= v.hasta && today() >= addDay(v.desde, -30)).sort((a, b) => a.desde.localeCompare(b.desde))[0] || null;
 const viajeAuto = p => p.tipo === 'Gasto' && !CASA.has(p.categoria) && !PLAZOS.test(p.comercio) && D.viajes.find(v => p.dia >= v.desde && p.dia <= v.hasta) || null;
 const viajeDe = p => p.viaje_id === 0 ? null : p.viaje_id ? D.viajes.find(v => v.id === p.viaje_id) || null : viajeAuto(p);
 // Gastado allí: lo del viaje desde el primer día. Lo de antes (y lo pagado a plazos) son reservas.
