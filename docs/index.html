@@ -550,11 +550,15 @@ details.mas > div{display:flex;flex-direction:column;gap:12px;padding-bottom:8px
 .sc + .sc{margin-top:-72px}
 .sc:active{transform:scale(.985)}
 .sc > *{position:relative}
-.scn{font-size:var(--t-body);font-weight:800;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scn{display:flex;align-items:center;gap:8px;font-size:var(--t-body);font-weight:800;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sci{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:9px;background:rgba(255,255,255,.2)} .sci svg.i{width:18px;height:18px}
+.scc{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:20px}
+.chip{display:block;width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#f3dc9a,#b8963e);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);position:relative}
+.chip::after{content:"";position:absolute;inset:5px 6px;border-radius:2px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 5px)}
+.nfc{width:22px;height:22px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.8;stroke-linecap:round}
 .scv{font-size:var(--t-sub);font-weight:700;padding:5px 12px;border-radius:var(--r-full);background:rgba(0,0,0,.34);white-space:nowrap}
-.sct{grid-column:1/-1;font-size:var(--t-foot);opacity:.82;margin-top:14px}
-.sc.on{height:132px}
-.sc.on .sct{margin-top:30px;font-size:var(--t-sub)}
+.sct{margin-left:auto;font-size:var(--t-foot);font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.sc.on{height:140px}
 
 /* Calendario de pagos */
 .cal{padding:var(--s4)}
@@ -1622,9 +1626,10 @@ const FONDO_TARJ = n => /cr[eé]dito/i.test(n) ? ['#2a8fa6', '#134a5c'] : /bbva/
 function pintarCuentas(){
   const orden = tarjetas.map((t, i) => i).filter(i => i !== tSel).concat(tarjetas.length ? [tSel] : []);
   $('wAccs').innerHTML = orden.map(i => { const t = tarjetas[i], [c1, c2] = FONDO_TARJ(t.nombre), ultima = i === tSel;
+    const ic = /efectivo/i.test(t.nombre) ? 'Efectivo' : t.tipo === 'Crédito' ? 'ui-card' : 'ui-wallet';
     return `<button class="sc${ultima ? ' on' : ''}" data-i="${i}" aria-pressed="${ultima}" style="--g:linear-gradient(135deg,${c1},${c2})" aria-label="${esc(t.nombre)}: ${t.saldo || t.v < 0.005 ? '' : 'debes '}${eur2(t.v)}">
-      <span class="scn">${esc(t.nombre)}</span><b class="scv num">${t.saldo || t.v < 0.005 ? '' : '−'}${eur2(t.v)}</b>
-      <span class="sct">${esc(t.tipo)}</span></button>`; }).join('');
+      <span class="scn"><span class="sci">${svg(ic)}</span>${esc(t.nombre)}</span><b class="scv num">${t.saldo || t.v < 0.005 ? '' : '−'}${eur2(t.v)}</b>
+      <span class="scc"><i class="chip"></i><svg class="nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5c2 2.6 2 6.4 0 9M11 5c3 3.600 3 10.400 0 14M15 2.500c4 4.800 4 14.200 0 19"/></svg><span class="sct">${esc(t.tipo)}</span></span></button>`; }).join('');
   $('wAccs').querySelectorAll('button').forEach(b => b.onclick = () => { tSel = +b.dataset.i; pintarCuentas(); });
   const t = tarjetas[tSel];
   $('wNote').innerHTML = t ? `${esc(t.lb)} · <button class="linkbtn" id="wAcc">${t.saldo ? 'Poner saldos' : 'Ver en Pagos'}</button>`
