@@ -573,6 +573,12 @@ details.mas > div{display:flex;flex-direction:column;gap:12px;padding-bottom:8px
 .k-amex .scl{left:22px;bottom:18px;color:#17171a;font-size:1.15rem}
 .emb{position:absolute;left:50%;top:60px;width:70px;height:92px;margin-left:-35px;border-radius:50%;border:3px solid #17171a;background:radial-gradient(circle at 50% 40%,#fff 0 30%,#cfd2d8 32% 45%,#8e939c 47% 62%,#d8dbe0 64%);box-shadow:inset 0 0 0 3px #e9ebee,inset 0 0 0 5px #17171a}
 .emb::after{content:"";position:absolute;left:50%;top:22px;width:26px;height:40px;margin-left:-13px;border-radius:45% 45% 40% 40%;background:#17171a;opacity:.82}
+.sc.img{background:var(--img) top/100% auto no-repeat,#16161c;box-shadow:0 -6px 16px rgba(0,0,0,.4)}
+.sc.img::before,.sc.img::after{display:none}
+.sc.img .scm,.sc.img .sctp,.sc.img .scl,.sc.img .scr,.sc.img .scs,.sc.img .nfc,.sc.img .chev,.sc.img .emb{display:none}
+.sc.img .scv{position:absolute;right:12px;top:10px;margin:0;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sc.on.img{height:auto;aspect-ratio:1.586}
+.sc.on.img .scv{top:50%;transform:translateY(-50%)}
 /* Calendario de pagos */
 .cal{padding:var(--s4)}
 .cmes{font-size:var(--t-title);font-weight:700;margin-bottom:var(--s3)}
@@ -1642,11 +1648,14 @@ const TARJ = [[/amex|american/i, {k: 'amex', marca: 'AMERICAN EXPRESS', tipo: 'C
   [/bbva/i, {k: 'bbvad', marca: 'BBVA', tipo: 'DÉBITO', n: '9119', red: 'VISA'}],
   [/revolut/i, {k: 'rev', marca: 'Revolut', tipo: 'VIRTUAL', n: '6129', red: 'VISA'}],
   [/efectivo/i, {k: 'cash', marca: 'Efectivo', tipo: 'EN MANO'}]];
+// Las tarjetas con imagen real (recortes de su Wallet); Efectivo se dibuja con CSS.
+const FOTO_TARJ = new Set(['amex', 'bbvac', 'bbvad', 'rev']);
 const metaTarj = n => (TARJ.find(x => x[0].test(n)) || [0, {k: 'gen', marca: n, tipo: ''}])[1];
 function pintarCuentas(){
   const orden = tarjetas.map((t, i) => i).filter(i => i !== tSel).concat(tarjetas.length ? [tSel] : []);
   $('wAccs').innerHTML = orden.map(i => { const t = tarjetas[i], m = metaTarj(t.nombre), ultima = i === tSel;
-    return `<button class="sc k-${m.k}${ultima ? ' on' : ''}" data-i="${i}" aria-pressed="${ultima}" aria-label="${esc(t.nombre)}: ${t.saldo || t.v < 0.005 ? '' : 'debes '}${eur2(t.v)}">
+    const img = FOTO_TARJ.has(m.k);
+    return `<button class="sc k-${m.k}${img ? ' img' : ''}${ultima ? ' on' : ''}" ${img ? `style="--img:url(tarjetas/${m.k}.webp)" ` : ''}data-i="${i}" aria-pressed="${ultima}" aria-label="${esc(t.nombre)}: ${t.saldo || t.v < 0.005 ? '' : 'debes '}${eur2(t.v)}">
       <span class="scm">${esc(m.marca)}</span><b class="scv num">${t.saldo || t.v < 0.005 ? '' : '−'}${eur2(t.v)}</b>
       <span class="sctp">${m.tipo}</span>${m.k === 'amex' ? '<i class="emb"></i>' : ''}${m.k.startsWith('bbva') ? '<i class="chev"></i>' : ''}
       ${m.k === 'cash' ? '' : '<svg class="nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5c2 2.6 2 6.4 0 9M11 5c3 3.600 3 10.400 0 14M15 2.500c4 4.800 4 14.200 0 19"/></svg>'}
