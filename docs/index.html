@@ -550,16 +550,29 @@ details.mas > div{display:flex;flex-direction:column;gap:12px;padding-bottom:8px
 .sc + .sc{margin-top:-72px}
 .sc:active{transform:scale(.985)}
 .sc > *{position:relative}
-.scn{display:flex;align-items:center;gap:8px;font-size:var(--t-body);font-weight:800;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sci{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:9px;background:rgba(255,255,255,.2)} .sci svg.i{width:18px;height:18px}
-.scc{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:20px}
-.chip{display:block;width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#f3dc9a,#b8963e);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);position:relative}
-.chip::after{content:"";position:absolute;inset:5px 6px;border-radius:2px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 5px)}
-.nfc{width:22px;height:22px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.8;stroke-linecap:round}
-.scv{font-size:var(--t-sub);font-weight:700;padding:5px 12px;border-radius:var(--r-full);background:rgba(0,0,0,.34);white-space:nowrap}
-.sct{margin-left:auto;font-size:var(--t-foot);font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.sc.on{height:140px}
-
+.sc{height:124px}
+.sc.on{height:196px}
+.scm{font-size:var(--t-body);font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.sctp{position:absolute;right:16px;top:50px;font-size:.62rem;font-weight:700;letter-spacing:.28em;opacity:.9}
+.scl{position:absolute;left:16px;bottom:14px;font-size:var(--t-body);font-weight:500;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.scr{position:absolute;right:16px;bottom:10px;font-size:1.5rem;font-weight:900;font-style:italic;letter-spacing:-.04em}
+.scs{position:absolute;left:46px;top:96px;font-size:.7rem;font-weight:800;letter-spacing:.3em}
+.nfc{position:absolute;left:12px;top:78px;width:24px;height:24px;fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.8;stroke-linecap:round}
+.chev{position:absolute;left:50%;top:70px;width:84px;height:84px;margin-left:-42px;border:7px solid rgba(255,255,255,.16);border-right:0;border-bottom:0;transform:rotate(45deg);border-radius:6px}
+.chev::after{content:"";position:absolute;inset:16px;border:7px solid rgba(255,255,255,.12);border-right:0;border-bottom:0;border-radius:4px}
+.k-bbvac{--g:linear-gradient(160deg,#0a58a8,#04386f)}
+.k-bbvad{--g:linear-gradient(160deg,#5cbccd,#3b98ad)}
+.k-rev{--g:linear-gradient(115deg,#5a3d22 0%,#8c6a40 30%,#7d9ea5 58%,#c9bda3 82%,#7b8068 100%)}
+.k-rev::after{content:"";position:absolute;right:0;top:0;bottom:0;width:48%;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px) 0 0/24px 24px}
+.k-cash{--g:linear-gradient(135deg,#2f9e6a,#14583a)}
+.k-amex{--g:linear-gradient(115deg,#f2f3f5 0%,#b5bac1 28%,#e6e8ec 52%,#9ea4ad 78%,#d9dce1 100%);color:#17171a;box-shadow:0 -6px 16px rgba(0,0,0,.35),inset 0 0 0 2px #cfd2d8}
+.k-amex::before{inset:6px;border-radius:17px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 3px);border:4px double #1c1c20}
+.k-amex .scm{font-weight:900;letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,255,255,.5);margin-left:10px;margin-top:2px}
+.k-amex .scv{background:rgba(20,20,24,.85);color:#fff;margin-right:8px;border-radius:999px}
+.k-amex .sctp{left:22px;right:auto;top:auto;bottom:44px;color:#17171a;letter-spacing:.06em;font-size:.68rem}
+.k-amex .scl{left:22px;bottom:18px;color:#17171a;font-size:1.15rem}
+.emb{position:absolute;left:50%;top:60px;width:70px;height:92px;margin-left:-35px;border-radius:50%;border:3px solid #17171a;background:radial-gradient(circle at 50% 40%,#fff 0 30%,#cfd2d8 32% 45%,#8e939c 47% 62%,#d8dbe0 64%);box-shadow:inset 0 0 0 3px #e9ebee,inset 0 0 0 5px #17171a}
+.emb::after{content:"";position:absolute;left:50%;top:22px;width:26px;height:40px;margin-left:-13px;border-radius:45% 45% 40% 40%;background:#17171a;opacity:.82}
 /* Calendario de pagos */
 .cal{padding:var(--s4)}
 .cmes{font-size:var(--t-title);font-weight:700;margin-bottom:var(--s3)}
@@ -1615,21 +1628,29 @@ function renderDinero(){
     const h = today(), mf = Number(h.slice(8, 10)) > d.cierre ? addMonth(h.slice(0, 7), 2) : addMonth(h.slice(0, 7), 1), c = ciclo(d, mf);
     tarjetas.push({nombre: d.tarjeta, cuentas: [d.tarjeta], tipo: 'Crédito', lb: `Es la factura de ${monthName(mf, {month: 'long'})}, no dinero tuyo`, v: c ? c.total : 0});
   });
+  const tcb = D.deudas.find(d => /tarjeta de cr[eé]dito bbva/i.test(d.nombre) && !d.pagada);
+  if (tcb) tarjetas.push({nombre: 'Tarjeta crédito BBVA', cuentas: ['Tarjeta crédito BBVA'], tipo: 'Crédito', lb: 'Lo que debes de la tarjeta, fraccionado', v: tcb.pendiente});
   tSel = Math.min(tSel, Math.max(0, tarjetas.length - 1));
   pintarCuentas();
   return ss.length ? total : null;
 }
 // Lo que tienes hoy en las cuentas (null si aún no has puesto saldos).
 const caja = () => D.saldos.length ? D.saldos.reduce((a, s) => a + saldoDe(s), 0) : null;
-// Cada cuenta es una tarjeta; se apilan y la elegida queda delante, entera.
-const FONDO_TARJ = n => /cr[eé]dito/i.test(n) ? ['#2a8fa6', '#134a5c'] : /bbva/i.test(n) ? ['#1e6fc4', '#0c3f7a'] : /revolut/i.test(n) ? ['#34384a', '#14151b'] : /amex|american/i.test(n) ? ['#c9a860', '#6f5a2c'] : /efectivo/i.test(n) ? ['#2f9e6a', '#14583a'] : ['#4a4f66', '#23263a'];
+// Cada cuenta es una tarjeta con el aspecto de la de Wallet; se apilan y la elegida queda delante, entera.
+const TARJ = [[/amex|american/i, {k: 'amex', marca: 'AMERICAN EXPRESS', tipo: 'CREDIT', n: '2008'}],
+  [/cr[eé]dito.*bbva|bbva.*cr[eé]dito/i, {k: 'bbvac', marca: 'BBVA', tipo: 'CRÉDITO', n: '2365', mas: 'MÁS', red: 'VISA'}],
+  [/bbva/i, {k: 'bbvad', marca: 'BBVA', tipo: 'DÉBITO', n: '9119', red: 'VISA'}],
+  [/revolut/i, {k: 'rev', marca: 'Revolut', tipo: 'VIRTUAL', n: '6129', red: 'VISA'}],
+  [/efectivo/i, {k: 'cash', marca: 'Efectivo', tipo: 'EN MANO'}]];
+const metaTarj = n => (TARJ.find(x => x[0].test(n)) || [0, {k: 'gen', marca: n, tipo: ''}])[1];
 function pintarCuentas(){
   const orden = tarjetas.map((t, i) => i).filter(i => i !== tSel).concat(tarjetas.length ? [tSel] : []);
-  $('wAccs').innerHTML = orden.map(i => { const t = tarjetas[i], [c1, c2] = FONDO_TARJ(t.nombre), ultima = i === tSel;
-    const ic = /efectivo/i.test(t.nombre) ? 'Efectivo' : t.tipo === 'Crédito' ? 'ui-card' : 'ui-wallet';
-    return `<button class="sc${ultima ? ' on' : ''}" data-i="${i}" aria-pressed="${ultima}" style="--g:linear-gradient(135deg,${c1},${c2})" aria-label="${esc(t.nombre)}: ${t.saldo || t.v < 0.005 ? '' : 'debes '}${eur2(t.v)}">
-      <span class="scn"><span class="sci">${svg(ic)}</span>${esc(t.nombre)}</span><b class="scv num">${t.saldo || t.v < 0.005 ? '' : '−'}${eur2(t.v)}</b>
-      <span class="scc"><i class="chip"></i><svg class="nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5c2 2.6 2 6.4 0 9M11 5c3 3.600 3 10.400 0 14M15 2.500c4 4.800 4 14.200 0 19"/></svg><span class="sct">${esc(t.tipo)}</span></span></button>`; }).join('');
+  $('wAccs').innerHTML = orden.map(i => { const t = tarjetas[i], m = metaTarj(t.nombre), ultima = i === tSel;
+    return `<button class="sc k-${m.k}${ultima ? ' on' : ''}" data-i="${i}" aria-pressed="${ultima}" aria-label="${esc(t.nombre)}: ${t.saldo || t.v < 0.005 ? '' : 'debes '}${eur2(t.v)}">
+      <span class="scm">${esc(m.marca)}</span><b class="scv num">${t.saldo || t.v < 0.005 ? '' : '−'}${eur2(t.v)}</b>
+      <span class="sctp">${m.tipo}</span>${m.k === 'amex' ? '<i class="emb"></i>' : ''}${m.k.startsWith('bbva') ? '<i class="chev"></i>' : ''}
+      ${m.k === 'cash' ? '' : '<svg class="nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5c2 2.6 2 6.4 0 9M11 5c3 3.600 3 10.400 0 14M15 2.500c4 4.800 4 14.200 0 19"/></svg>'}
+      ${m.mas ? `<span class="scs">${m.mas}</span>` : ''}<span class="scl">${m.n ? '···· ' + m.n : esc(t.tipo)}</span>${m.red ? `<span class="scr">${m.red}</span>` : ''}</button>`; }).join('');
   $('wAccs').querySelectorAll('button').forEach(b => b.onclick = () => { tSel = +b.dataset.i; pintarCuentas(); });
   const t = tarjetas[tSel];
   $('wNote').innerHTML = t ? `${esc(t.lb)} · <button class="linkbtn" id="wAcc">${t.saldo ? 'Poner saldos' : 'Ver en Pagos'}</button>`
