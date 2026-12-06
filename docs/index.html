@@ -1144,7 +1144,15 @@ function render(){
 }
 
 // ---------- resumen ----------
-function deudaActual(){ return D.deudas.filter(d => !d.pagada).reduce((s,d) => s + d.pendiente, 0); }
+// Lo que debes hoy. Una tarjeta que se paga entera no cuenta su última factura (ya pagada), sino lo que llevas en ella
+// y la factura cerrada que aún no has pagado.
+function deudaTarjeta(d){
+  const h = today(), m = h.slice(0, 7), mf = +h.slice(8, 10) > d.cierre ? addMonth(m, 2) : addMonth(m, 1), prev = addMonth(mf, -1);
+  const abierta = ciclo(d, mf)?.total || 0;
+  const cerrada = (!d.fin || d.fin.slice(0, 7) <= prev) && !pmDe('deuda', d.id, prev) ? ciclo(d, prev)?.total || 0 : 0;
+  return r2(Math.max(0, abierta) + Math.max(0, cerrada));
+}
+function deudaActual(){ return D.deudas.filter(d => !d.pagada).reduce((s,d) => s + (d.cada_mes && d.cierre ? deudaTarjeta(d) : d.pendiente), 0); }
 // Cada categoría tiene su color: el icono, su tarjeta y su barra llevan el mismo tono.
 const CATC = {'Supermercado':'#3ee6a0','Restaurantes':'#ff9f5a','Salidas de noche':'#ff6fb5','Ocio':'#b18cff','Transporte':'#5eb8ff','Compras':'#ffd166',
   'Cuidado personal':'#5ee0e0','Viajes':'#7aa8ff','Deporte':'#a3e65c','Otros':'#8fa3ff','Bizum':'#8fa3ff','Tabaco':'#ff8a8a','Apuestas':'#ff8a8a',
@@ -1634,8 +1642,6 @@ function renderDinero(){
     const h = today(), mf = Number(h.slice(8, 10)) > d.cierre ? addMonth(h.slice(0, 7), 2) : addMonth(h.slice(0, 7), 1), c = ciclo(d, mf);
     tarjetas.push({nombre: d.tarjeta, cuentas: [d.tarjeta], tipo: 'Crédito', lb: `Es la factura de ${monthName(mf, {month: 'long'})}, no dinero tuyo`, v: c ? c.total : 0});
   });
-  const tcb = D.deudas.find(d => /tarjeta de cr[eé]dito bbva/i.test(d.nombre) && !d.pagada);
-  if (tcb) tarjetas.push({nombre: 'Tarjeta crédito BBVA', cuentas: ['Tarjeta crédito BBVA'], tipo: 'Crédito', lb: 'Lo que debes de la tarjeta, fraccionado', v: tcb.pendiente});
   tSel = Math.min(tSel, Math.max(0, tarjetas.length - 1));
   pintarCuentas();
   return ss.length ? total : null;
