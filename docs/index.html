@@ -1029,7 +1029,7 @@ function months(){
 function categorias(){
   const s = new Set(D.pagos.map(p => p.categoria));
   D.topes.forEach(t => t.incluye.forEach(c => s.add(c)));
-  ['Sin categoría','Ingreso','Movimiento interno','Pago de deuda','Entre personas'].forEach(c => s.add(c));
+  ['Sin categoría','Ingreso','Movimiento interno','Pago de deuda','Entre personas','Reventa'].forEach(c => s.add(c));
   return [...s].sort((a,b) => a.localeCompare(b,'es'));
 }
 
@@ -1157,7 +1157,7 @@ function deudaActual(){ return D.deudas.filter(d => !d.pagada).reduce((s,d) => s
 const CATC = {'Supermercado':'#3ee6a0','Restaurantes':'#ff9f5a','Salidas de noche':'#ff6fb5','Ocio':'#b18cff','Transporte':'#5eb8ff','Compras':'#ffd166',
   'Cuidado personal':'#5ee0e0','Viajes':'#7aa8ff','Deporte':'#a3e65c','Otros':'#8fa3ff','Bizum':'#8fa3ff','Tabaco':'#ff8a8a','Apuestas':'#ff8a8a',
   'Vivienda':'#7fd1ff','Salud':'#ff7d9c','Suscripciones':'#c08cff','Teléfono e internet':'#6fe0c8','Impuestos':'#aab4c8','Ingreso':'var(--good)',
-  'Pago de deuda':'#4ade80','Entre personas':'#ffb86b','Movimiento interno':'#aab4c8','Comisiones':'#aab4c8','Educación':'#7aa8ff','Multas':'#ff7070',
+  'Pago de deuda':'#4ade80','Entre personas':'#ffb86b','Reventa':'#c084fc','Movimiento interno':'#aab4c8','Comisiones':'#aab4c8','Educación':'#7aa8ff','Multas':'#ff7070',
   'Efectivo':'#3ee6a0','Sin categoría':'var(--warn)'};
 const tono = cat => CATC[cat] || '#9aa0b4';
 const suave = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -1841,7 +1841,7 @@ function renderMovs(){
   if (filtro === 'gastos') list = list.filter(p => p.tipo === 'Gasto');
   if (filtro === 'sin') list = list.filter(p => p.categoria === 'Sin categoría');
   if (filtro === 'ingresos') list = list.filter(p => p.tipo === 'Ingreso');
-  if (filtro === 'otros') list = list.filter(p => p.tipo === 'Deuda' || p.tipo === 'Personas' || p.tipo === 'Interno');
+  if (filtro === 'otros') list = list.filter(p => p.tipo === 'Deuda' || p.tipo === 'Personas' || p.tipo === 'Interno' || p.tipo === 'Reventa');
   if (catSel && !global) list = list.filter(p => p.tipo === 'Gasto' && catSel.incluye.includes(p.categoria));
   if (busqueda) list = list.filter(p => (p.comercio + ' ' + p.categoria + ' ' + (p.cuenta||'')).toLowerCase().includes(busqueda));
   list.sort((a,b) => b.fecha.localeCompare(a.fecha));
